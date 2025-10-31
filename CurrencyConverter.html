@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="num" id="e" placeholder="Enter Euro: ">
+    <input type="num" id="u" placeholder="Enter Uah: ">
+    <button id="calcBtn1">change Euro</button>
+    <button id="calcBtn2">change Uah</button>
+    <p id="result1"></p>
+    <p id="result2"></p>
+
+    <script>
+        let euro = document.querySelector("#e")
+        let uah = document.querySelector("#u")
+        let calcBtn1 = document.querySelector("#calcBtn1")
+        let calcBtn2 = document.querySelector("#calcBtn2")
+        let result1 = document.querySelector("#result1")
+        let result2 = document.querySelector("#result2")
+
+        function calcChange1() {
+            let e = parseFloat(euro.value)
+
+            if (!e) {
+                result1.textContent = "Please enter correct Euro!"
+                return
+            }
+            let volume = e * 48.5
+            result1.textContent = "Uah: " + volume.toFixed(1)
+        }
+        function calcChange2() {
+            let u = parseFloat(uah.value)
+
+            if (!u) {
+                result2.textContent = "Please enter correct Uah!"
+                return
+            }
+            let volume = u * 0.021
+            result2.textContent = "Euro: " + volume.toFixed(1)
+        }
+        calcBtn1.addEventListener("click", calcChange1)
+        calcBtn2.addEventListener("click", calcChange2)
+    </script>
+</body>
+
+</html>
